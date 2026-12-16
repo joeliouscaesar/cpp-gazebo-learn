@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-Week Course: Modern C++ &amp; Gazebo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Print & Code Badge Styles -->
+    <style>
+        /* Inline technical code badges */
+        .code-badge {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            font-size: 0.82em;
+            background-color: #f1f5f9;
+            color: #4338ca;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.375rem;
+            border: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        /* Print-friendly layout adjustments */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .shadow-sm, .shadow {
+                box-shadow: none !important;
+            }
+            .code-badge {
+                border: 1px solid #cbd5e1 !important;
+                background-color: #f8fafc !important;
+                color: #1e293b !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Header Section -->
+        <header class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Self-Directed Curriculum
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+                        10-Week Course: Modern C++ &amp; Gazebo
+                    </h1>
+                    <p class="mt-2 text-base sm:text-lg text-slate-600">
+                        A hands-on roadmap from C++ &amp; CMake fundamentals to custom Gazebo simulation plugins.
+                    </p>
+                </div>
+
+                <!-- Action Buttons (Print & Reset) -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button id="printBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Print / Save PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Environment Recommendation Callout Banner -->
+            <div class="mt-6 rounded-xl bg-amber-50 border border-amber-200 p-4 sm:p-5 flex items-start gap-3.5 print-break-avoid">
+                <div class="flex-shrink-0 mt-0.5 text-amber-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="text-sm text-amber-950 leading-relaxed">
+                    <p class="font-semibold text-amber-900 mb-1">Environment Recommendation</p>
+                    <p>
+                        Install <strong>Gazebo Jetty</strong> (the current standalone LTS, supported through May 2031). If you plan to bridge into ROS 2 Jazzy later, use <strong>Gazebo Harmonic</strong> instead. Avoid tutorials that use the <code class="code-badge">gazebo</code> or <code class="code-badge">gazebo11</code> command—that is Gazebo Classic (EOL January 2025) and uses a completely different C++ plugin API.
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Interactive Progress Tracker -->
+        <section aria-label="Course Progress" class="mb-8 rounded-xl bg-white border border-slate-200 p-5 shadow-sm print-break-avoid">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                <div>
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Course Progress</h2>
+                    <p id="progressSummary" class="text-lg font-bold text-slate-900 mt-0.5">
+                        0 of 10 weeks completed (0%)
+                    </p>
+                </div>
+
+                <!-- Reset Progress with Inline Confirmation (No alert/confirm) -->
+                <div class="flex items-center gap-2 no-print">
+                    <button id="resetInitBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 text-xs font-medium transition-colors">
+                        Reset Progress
+                    </button>
+                    <div id="resetConfirmGroup" class="hidden items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">
+                        <span class="text-xs font-medium text-rose-800">Clear all?</span>
+                        <button id="resetConfirmBtn" type="button" class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors">
+                            Yes
+                        </button>
+                        <button id="resetCancelBtn" type="button" class="px-2 py-0.5 rounded bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar Track -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                <div id="progressBarFill" class="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+            </div>
+            <p class="mt-2 text-xs text-slate-500 no-print">
+                Progress is saved automatically in your browser's local storage.
+            </p>
+        </section>
+
+        <!-- 10-Week Course Schedule Table -->
+        <section aria-label="10-Week Course Schedule" class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-900">Weekly Schedule &amp; Projects</h2>
+                <span class="text-xs font-medium text-slate-500 hidden sm:inline">Check off each milestone as you complete it</span>
+            </div>
+
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                <th scope="col" class="py-3.5 pl-4 pr-2 w-12 text-center">Done</th>
+                                <th scope="col" class="py-3.5 px-3 w-28">Week</th>
+                                <th scope="col" class="py-3.5 px-4 w-5/12">Focus &amp; Core Concepts</th>
+                                <th scope="col" class="py-3.5 px-4 w-5/12">Hands-On Project</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody" class="divide-y divide-slate-200 text-sm">
+                            <!-- Week 1 -->
+                            <tr data-week-id="week-1" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 1 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                                        Week 1
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">C++ Toolchain &amp; Memory Basics</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Compilers (<code class="code-badge">g++</code>/<code class="code-badge">clang</code>), <code class="code-badge">CMakeLists.txt</code>, headers vs. source files, stack vs. heap, pointers, and references.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">CLI Kinematics Calculator</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Build a multi-file CMake project that computes 2D forward kinematics for a differential-drive robot.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 2 -->
+                            <tr data-week-id="week-2" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 2 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                                        Week 2
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">Classes, RAII &amp; Smart Pointers</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Constructors/destructors, <code class="code-badge">const</code>-correctness, <code class="code-badge">std::unique_ptr</code> / <code class="code-badge">std::shared_ptr</code>, and avoiding raw <code class="code-badge">new</code>/<code class="code-badge">delete</code>.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">Pose &amp; Trajectory Logger</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Write a C++ class that manages a file handle via RAII and logs simulated robot poses with timestamps.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 3 -->
+                            <tr data-week-id="week-3" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 3 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                                        Week 3
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">STL, Lambdas &amp; Concurrency</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        <code class="code-badge">std::vector</code>, <code class="code-badge">std::unordered_map</code>, <code class="code-badge">std::function</code>, callbacks, and basic <code class="code-badge">std::mutex</code> usage (essential for sensor callbacks).
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">In-Memory Pub/Sub Bus</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Implement a lightweight C++ topic/callback system where a "sensor" thread publishes data to a "controller" callback.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 4 -->
+                            <tr data-week-id="week-4" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 4 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                                        Week 4
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">SDFormat (SDF) &amp; World Building</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Links, joints, <code class="code-badge">&lt;visual&gt;</code> vs. <code class="code-badge">&lt;collision&gt;</code> vs. <code class="code-badge">&lt;inertial&gt;</code>, <code class="code-badge">gz sim</code> CLI, and built-in Gazebo plugins.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">Custom Mobile Robot</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Write an SDF model for a 2-wheeled differential-drive robot with a caster wheel inside a simple obstacle arena.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 5 -->
+                            <tr data-week-id="week-5" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 5 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                                        Week 5
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1"><code class="code-badge">gz-transport</code> &amp; Protobuf in C++</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Linking <code class="code-badge">gz-transport</code> and <code class="code-badge">gz-msgs</code> in CMake, publishing <code class="code-badge">Twist</code> messages, and subscribing to simulation topics.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">C++ Teleop Node</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Write a standalone C++ program that sends velocity commands to drive your Week 4 robot in a figure-eight.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 6 -->
+                            <tr data-week-id="week-6" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 6 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                                        Week 6
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">Sensors &amp; Closed-Loop Control</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Adding a GPU LiDAR and IMU in SDF, parsing <code class="code-badge">gz.msgs.LaserScan</code> in C++, and handling sensor noise.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">Autonomous Obstacle Avoider</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Build a C++ controller that reads live LiDAR scans and navigates your robot around obstacles without colliding.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 7 -->
+                            <tr data-week-id="week-7" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 7 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                                        Week 7
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">Gazebo's ECS Architecture</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        How <code class="code-badge">gz-sim</code> stores state in the <code class="code-badge">EntityComponentManager</code> (ECM), and the plugin lifecycle (<code class="code-badge">Configure</code>, <code class="code-badge">PreUpdate</code>, <code class="code-badge">PostUpdate</code>).
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">"Hello World" System Plugin</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Compile a shared library (<code class="code-badge">.so</code>) that attaches to your world and prints your robot's exact pose every simulation step.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Week 8 -->
+                            <tr data-week-id="week-8" data-weight="1" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Week 8 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                                        Week 8
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">Actuation &amp; Custom Physics Plugins</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Reading and mutating ECM components (joint positions, velocities, and wrenches) directly inside the physics loop.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">Custom PID Controller Plugin</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Write a C++ System Plugin that holds a robot joint (or wheel velocity) at a target setpoint using a PID loop.
+                                    </p>
+                                </td>
+                            </tr>
+
+                            <!-- Weeks 9–10 -->
+                            <tr data-week-id="week-9-10" data-weight="2" class="schedule-row transition-colors hover:bg-slate-50/80 print-break-avoid">
+                                <td class="py-4 pl-4 pr-2 text-center align-top">
+                                    <input type="checkbox" aria-label="Mark Weeks 9-10 complete" class="week-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                </td>
+                                <td class="py-4 px-3 align-top">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                        Weeks 9–10
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-slate-900 mb-1">Capstone Integration</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Combining custom SDF models, sensors, C++ <code class="code-badge">gz-transport</code> nodes or System Plugins, and clean CMake packaging.
+                                    </p>
+                                </td>
+                                <td class="py-4 px-4 align-top">
+                                    <div class="font-semibold text-indigo-950 mb-1">Autonomous Mission</div>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        Build an end-to-end simulation, such as a mobile robot that navigates to waypoints while avoiding dynamic obstacles, or a simple robotic arm that moves to target joint angles.
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Fill It Out with Content Section -->
+        <section aria-label="How to Fill It Out with Content">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">How to Fill It Out with Content</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Curated Readings -->
+                <article class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col print-break-avoid">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">1. Curated Readings</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600 leading-relaxed flex-grow">
+                        <li>
+                            <strong class="text-slate-900">Modern C++:</strong> Use <strong>LearnCpp.com</strong> as your primary reference, or Bjarne Stroustrup's <em>A Tour of C++</em> (3rd Ed.) paired with the official <strong>CMake Tutorial</strong>.
+                        </li>
+                        <li>
+                            <strong class="text-slate-900">Gazebo Basics:</strong> Follow the official <strong>Gazebo Sim Tutorials</strong> on <code class="code-badge">gazebosim.org</code> covering SDF, joints, sensors, and <code class="code-badge">gz-transport</code>.
+                        </li>
+                        <li>
+                            <strong class="text-slate-900">C++ Plugins (Weeks 7–8):</strong> Read <code class="code-badge">examples/plugin</code> and <code class="code-badge">src/systems</code> directly in the <code class="code-badge">gz-sim</code> GitHub repository (e.g., <code class="code-badge">DiffDrive</code>, <code class="code-badge">JointController</code>).
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Card 2: Weekly Study Loop -->
+                <article class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col print-break-avoid">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">2. Weekly Study Loop</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600 leading-relaxed flex-grow">
+                        <li>
+                            <strong class="text-slate-900">Day 1–2 (Read &amp; Setup):</strong> Skim the week's reading and get the minimal official example compiling cleanly.
+                        </li>
+                        <li>
+                            <strong class="text-slate-900">Day 3–4 (Break &amp; Modify):</strong> Tweak a sensor, change a message type, or intentionally introduce a bug to understand compiler errors and SDF tags.
+                        </li>
+                        <li>
+                            <strong class="text-slate-900">Day 5–7 (Build the Project):</strong> Implement the week's project from scratch inside a single monorepo (e.g., <code class="code-badge">week01_kinematics/</code>, <code class="code-badge">week04_sdf_bot/</code>).
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Card 3: Using an AI Tutor -->
+                <article class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col print-break-avoid">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">3. Using an AI Tutor</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600 leading-relaxed flex-grow">
+                        <li>
+                            <strong class="text-slate-900">Starter Skeletons:</strong> Request boilerplate <code class="code-badge">CMakeLists.txt</code> and header files with <code class="code-badge">// TODO</code> stubs so you focus on core logic.
+                        </li>
+                        <li>
+                            <strong class="text-slate-900">C++ Code Reviews:</strong> Ask for targeted checks on C++ footguns like passing by <code class="code-badge">const&amp;</code>, dangling references, and thread safety in <code class="code-badge">gz-transport</code> callbacks.
+                        </li>
+                        <li>
+                            <strong class="text-slate-900">Debugging Checkpoints:</strong> Troubleshoot runtime plugin loading issues involving <code class="code-badge">GZ_SIM_SYSTEM_PLUGIN_PATH</code> and <code class="code-badge">GZ_ADD_PLUGIN</code>.
+                        </li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-slate-200 text-center text-xs text-slate-400">
+            10-Week Modern C++ &amp; Gazebo Self-Directed Course Schedule
+        </footer>
+
+    </main>
+
+    <!-- Interactive Progress & Print Logic -->
+    <script>
+        (function () {
+            const STORAGE_KEY = 'modern_cpp_gazebo_course_progress_v1';
+            const TOTAL_WEEKS = 10;
+
+            const rows = document.querySelectorAll('.schedule-row');
+            const progressSummary = document.getElementById('progressSummary');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const printBtn = document.getElementById('printBtn');
+
+            const resetInitBtn = document.getElementById('resetInitBtn');
+            const resetConfirmGroup = document.getElementById('resetConfirmGroup');
+            const resetConfirmBtn = document.getElementById('resetConfirmBtn');
+            const resetCancelBtn = document.getElementById('resetCancelBtn');
+
+            /**
+             * Safely load saved completion state from localStorage.
+             * @returns {Object} Map of weekId -> boolean
+             */
+            function loadProgress() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (err) {
+                    console.warn('Unable to read progress from localStorage:', err);
+                    return {};
+                }
+            }
+
+            /**
+             * Safely persist completion state to localStorage.
+             * @param {Object} state
+             */
+            function saveProgress(state) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (err) {
+                    console.warn('Unable to save progress to localStorage:', err);
+                }
+            }
+
+            /**
+             * Update row visual styling and the top progress bar.
+             */
+            function updateUI() {
+                let completedWeeks = 0;
+
+                rows.forEach((row) => {
+                    const checkbox = row.querySelector('.week-checkbox');
+                    const weight = parseInt(row.getAttribute('data-weight'), 10) || 1;
+
+                    if (checkbox.checked) {
+                        completedWeeks += weight;
+                        row.classList.add('bg-emerald-50/40');
+                    } else {
+                        row.classList.remove('bg-emerald-50/40');
+                    }
+                });
+
+                const percentage = Math.round((completedWeeks / TOTAL_WEEKS) * 100);
+                progressSummary.textContent = `${completedWeeks} of ${TOTAL_WEEKS} weeks completed (${percentage}%)`;
+                progressBarFill.style.width = `${percentage}%`;
+
+                // Turn progress bar emerald when 100% complete
+                if (percentage === 100) {
+                    progressBarFill.classList.remove('bg-indigo-600');
+                    progressBarFill.classList.add('bg-emerald-600');
+                } else {
+                    progressBarFill.classList.remove('bg-emerald-600');
+                    progressBarFill.classList.add('bg-indigo-600');
+                }
+            }
+
+            /**
+             * Initialize checkboxes from saved state and attach listeners.
+             */
+            function init() {
+                const savedState = loadProgress();
+
+                rows.forEach((row) => {
+                    const weekId = row.getAttribute('data-week-id');
+                    const checkbox = row.querySelector('.week-checkbox');
+
+                    checkbox.checked = Boolean(savedState[weekId]);
+
+                    checkbox.addEventListener('change', () => {
+                        const currentState = loadProgress();
+                        currentState[weekId] = checkbox.checked;
+                        saveProgress(currentState);
+                        updateUI();
+                    });
+                });
+
+                updateUI();
+            }
+
+            // Print / Save PDF button
+            printBtn.addEventListener('click', () => {
+                window.print();
+            });
+
+            // Inline Reset Confirmation Flow
+            resetInitBtn.addEventListener('click', () => {
+                resetInitBtn.classList.add('hidden');
+                resetConfirmGroup.classList.remove('hidden');
+                resetConfirmGroup.classList.add('flex');
+            });
+
+            resetCancelBtn.addEventListener('click', () => {
+                resetConfirmGroup.classList.add('hidden');
+                resetConfirmGroup.classList.remove('flex');
+                resetInitBtn.classList.remove('hidden');
+            });
+
+            resetConfirmBtn.addEventListener('click', () => {
+                rows.forEach((row) => {
+                    const checkbox = row.querySelector('.week-checkbox');
+                    checkbox.checked = false;
+                });
+                saveProgress({});
+                updateUI();
+
+                resetConfirmGroup.classList.add('hidden');
+                resetConfirmGroup.classList.remove('flex');
+                resetInitBtn.classList.remove('hidden');
+            });
+
+            // Run initialization on load
+            init();
+        })();
+    </script>
+</body>
+</html>
