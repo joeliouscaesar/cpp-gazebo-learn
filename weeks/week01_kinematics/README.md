@@ -9,15 +9,27 @@
 
 Work through the core topics below before diving into the assignment (skim first, then reference back while coding):
 
-- **LearnCpp.com** (primary free reference):
-  - Chapter 0: Introduction to compilers, linkers, and build configurations (`Debug` vs. `Release`).
-  - Chapter 2 (Sections 2.7–2.12): Forward declarations, multi-file programs, header files, and header guards (`#pragma once` vs. `#ifndef`).
-  - Chapter 12 (Sections 12.1–12.11): Value categories, lvalue references (`T&`), references to `const` (`const T&`), pointers (`T*`), `nullptr`, and pass-by-reference vs. pass-by-address.
-  - Chapter 19 (brief overview): Stack vs. heap memory allocation (you will replace raw `new`/`delete` with RAII and smart pointers in Week 2, so focus on understanding *where* objects live and their lifetimes).
-- ***A Tour of C++* (3rd Ed., Bjarne Stroustrup)** *(optional companion)*:
+- **[LearnCpp.com](https://www.learncpp.com/)** (primary free reference):
+  - **Toolchain & Compilation:**
+    - [Introduction to the Compiler, Linker, and Libraries](https://www.learncpp.com/cpp-tutorial/introduction-to-the-compiler-linker-and-libraries/)
+  - **Multi-File Programs & Headers:**
+    - [Programs with Multiple Code Files](https://www.learncpp.com/cpp-tutorial/programs-with-multiple-code-files/)
+    - [Header Files](https://www.learncpp.com/cpp-tutorial/header-files/)
+    - [Header Guards](https://www.learncpp.com/cpp-tutorial/header-guards/)
+  - **References & Pointers:**
+    - [Lvalue References](https://www.learncpp.com/cpp-tutorial/lvalue-references/)
+    - [Pass by Lvalue Reference](https://www.learncpp.com/cpp-tutorial/pass-by-lvalue-reference/)
+    - [Introduction to Pointers](https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/)
+    - [Null Pointers](https://www.learncpp.com/cpp-tutorial/null-pointers/)
+    - [Pass by Address](https://www.learncpp.com/cpp-tutorial/pass-by-address/)
+  - **Memory Model:**
+    - [The Stack and the Heap](https://www.learncpp.com/cpp-tutorial/the-stack-and-the-heap/) *(you will replace raw `new`/`delete` with RAII and smart pointers in Week 2 — focus on where objects live and their lifetimes)*
+- **[Official CMake Tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html):**
+  - **Step 1: Getting Started with CMake** (`cmake_minimum_required`, `project`, `add_executable`, `add_library`, `target_include_directories`, `target_link_libraries`).
+- **[*A Tour of C++* (3rd Ed., Bjarne Stroustrup)](https://www.stroustrup.com/tour3.html)** *(optional companion)*:
   - Chapter 1 (The Basics) & Chapter 2 (User-Defined Types — `struct`s).
-- **Official CMake Tutorial**:
-  - Step 1: A Basic Starting Point (`cmake_minimum_required`, `project`, `add_executable`, `add_library`, `target_include_directories`, `target_link_libraries`).
+- **Standard Library Lookup ([cppreference.com](https://en.cppreference.com/w/)):**
+  - [`std::strtod`](https://en.cppreference.com/w/cpp/string/byte/strtof) & [`std::isfinite`](https://en.cppreference.com/w/cpp/numeric/math/isfinite) (handy for `parse_double`) · [`<cmath>`](https://en.cppreference.com/w/cpp/header/cmath) (`std::cos`, `std::sin`, `std::fmod`).
 
 ---
 

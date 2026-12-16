@@ -18,8 +18,14 @@ This repo uses a **week-first** layout with **standalone CMake projects** and **
 ## Target Environment (Linux)
 
 - **Compiler & Build:** `g++` (or `clang++`), `cmake`, and `ninja` or `make` (plus `gdb` for debugging).
-- **Gazebo (Weeks 4–10):** Install **Gazebo Jetty** (current standalone LTS, supported through May 2031) or **Gazebo Harmonic** if you plan to bridge into ROS 2 Jazzy.
+- **Gazebo (Weeks 4–10):** Install **Gazebo Jetty** ([Ubuntu install guide](https://gazebosim.org/docs/jetty/install_ubuntu/) — current standalone LTS, supported through May 2031) or **Gazebo Harmonic** ([Ubuntu install guide](https://gazebosim.org/docs/harmonic/install_ubuntu/)) if you plan to bridge into ROS 2 Jazzy.
   - *Avoid* tutorials using `gazebo` or `gazebo11` (Gazebo Classic, EOL Jan 2025) — modern Gazebo uses `gz sim` and a different C++ plugin API.
+
+## Core Course Resources
+
+- **Modern C++:** [LearnCpp.com](https://www.learncpp.com/) (primary free reference) · [cppreference.com](https://en.cppreference.com/w/) (standard library lookup) · [*A Tour of C++* (3rd Ed.)](https://www.stroustrup.com/tour3.html)
+- **CMake:** [Official CMake Tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
+- **Gazebo Sim:** [Gazebo Jetty Tutorials](https://gazebosim.org/docs/jetty/tutorials/) · [Gazebo Harmonic Tutorials](https://gazebosim.org/docs/harmonic/tutorials/) · [`gz-sim` on GitHub](https://github.com/gazebosim/gz-sim) ([`examples/plugin`](https://github.com/gazebosim/gz-sim/tree/main/examples/plugin), [`src/systems`](https://github.com/gazebosim/gz-sim/tree/main/src/systems))
 
 ## Course Schedule
 
