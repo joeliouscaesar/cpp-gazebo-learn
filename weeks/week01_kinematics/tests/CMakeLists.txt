@@ -1,0 +1,5 @@
+add_executable(test_parse_double test_parse_double.cpp)
+
+target_link_libraries(test_parse_double PRIVATE kinematics_lib)
+
+add_test(NAME ParseDoubleTest COMMAND test_parse_double)

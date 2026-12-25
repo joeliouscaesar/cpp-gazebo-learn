@@ -44,7 +44,7 @@ bool parse_double(const char* text, double* out_value) {
         return false;
     }
     // 2. Use std::strtod(text, &end_ptr) to parse the string.
-    char* end_ptr {text};
+    char* end_ptr {nullptr};
     double parsed = std::strtod(text, &end_ptr);
     
     // 3. Reject partial parses (check `end_ptr == text` or `*end_ptr != '\0'`) and non-finite values.

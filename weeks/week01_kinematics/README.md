@@ -157,4 +157,7 @@ Use default parameters `r = 0.05 m`, `L = 0.30 m`:
 
 ## 5. Personal Notes
 
+Sketched out a framework to run tests with CMake. To do that run ```ctest --test-dir build``` and optionally ```--output-on-failure```. 
+
+
 *(Jot down gotchas, compiler flags you liked, or questions to revisit as you work through Week 1.)*

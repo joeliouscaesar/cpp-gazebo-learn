@@ -37,3 +37,11 @@ else()
     target_compile_options(kinematics_lib PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(kinematics_cli PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+# Tests
+include(CTest)
+if (BUILD_TESTING) 
+    add_subdirectory(tests)
+endif()
+
+
