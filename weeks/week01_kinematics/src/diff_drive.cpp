@@ -36,14 +36,28 @@ Pose2D step_euler(const Pose2D& current, const Twist2D& twist, double dt) {
 }
 
 bool parse_double(const char* text, double* out_value) {
-    // TODO(Week 1):
     // 1. Return false if `text == nullptr`, `out_value == nullptr`, or `text[0] == '\0'`.
+    if (text == nullptr || out_value == nullptr) {
+        return false;
+    }
+    else if (text[0] == '\0') {
+        return false;
+    }
     // 2. Use std::strtod(text, &end_ptr) to parse the string.
+    char* end_ptr {text};
+    double parsed = std::strtod(text, &end_ptr);
+    
     // 3. Reject partial parses (check `end_ptr == text` or `*end_ptr != '\0'`) and non-finite values.
+    if (end_ptr == text || *end_ptr != '\0') {
+        return false;
+    }
+    if (std::isinf(parsed)) {
+        return false;
+    }
+
     // 4. Write the parsed value to `*out_value` and return true.
-    (void)text;
-    (void)out_value;
-    return false;
+    *out_value = parsed;
+    return true;
 }
 
 }  // namespace kinematics
