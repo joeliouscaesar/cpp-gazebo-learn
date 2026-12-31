@@ -40,9 +40,12 @@ Pose2D step_euler(const Pose2D& current, const Twist2D& twist, double dt) {
     //   x_next     = current.x + twist.linear * std::cos(current.theta) * dt
     //   y_next     = current.y + twist.linear * std::sin(current.theta) * dt
     //   theta_next = current.theta + twist.angular * dt   (then call normalize_angle)
-    (void)twist;
-    (void)dt;
-    return current;
+    double x_next = current.x + twist.linear * std::cos(current.theta) * dt;
+    double y_next = current.y + twist.linear * std::sin(current.theta) * dt;
+    double theta_next = current.theta + twist.angular * dt;
+    kinematics::normalize_angle(theta_next);
+
+    return Pose2D{x_next, y_next, theta_next};
 }
 
 bool parse_double(const char* text, double* out_value) {

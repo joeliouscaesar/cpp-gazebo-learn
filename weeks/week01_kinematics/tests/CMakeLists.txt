@@ -12,3 +12,8 @@ add_test(NAME ComputeBodyTwist COMMAND test_compute_body_twist)
 add_executable(test_normalize_angle test_normalize_angle.cpp)
 target_link_libraries(test_normalize_angle kinematics_lib)
 add_test(NAME NormalizeAngle COMMAND test_normalize_angle)
+
+# euler step
+add_executable(test_step_euler test_step_euler.cpp)
+target_link_libraries(test_step_euler kinematics_lib)
+add_test(NAME StepEuler COMMAND test_step_euler)
