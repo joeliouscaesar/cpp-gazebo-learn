@@ -21,9 +21,8 @@ int main(int argc, char* argv[]) {
     // (program name + omega_left, omega_right, dt, steps) and parse optional wheel_radius & wheel_base.
     if (argc != 5 && argc != 7) {
         print_usage(argv[0]);
-        std::cout << "\n[Starter skeleton compiled and ran successfully!]\n"
-                  << "Next: implement the TODOs in src/diff_drive.cpp and src/main.cpp.\n";
-        return (argc == 1) ? 0 : 1;
+        return 1;
+        // return (argc == 1) ? 0 : 1;
     }
 
     kinematics::RobotParams params{};
