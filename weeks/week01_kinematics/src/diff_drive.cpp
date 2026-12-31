@@ -13,9 +13,11 @@ Twist2D compute_body_twist(const RobotParams& params, const WheelVelocities& whe
     // TODO(Week 1): Compute left/right wheel linear speeds (v_L, v_R) using params.wheel_radius,
     // then return Twist2D{linear, angular} using params.wheel_base.
     // Guard against params.wheel_base <= 0.0 if appropriate.
-    (void)params;
-    (void)wheels;
-    return Twist2D{};
+    double v_L = params.wheel_radius * wheels.left;
+    double v_R = params.wheel_radius * wheels.right;
+    double linear = (v_L + v_R) / 2.0;
+    double angular = (v_R - v_L) / params.wheel_base;
+    return Twist2D{linear, angular};
 }
 
 void normalize_angle(double& angle) {
