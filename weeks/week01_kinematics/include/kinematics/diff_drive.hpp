@@ -44,4 +44,6 @@ Pose2D step_euler(const Pose2D& current, const Twist2D& twist, double dt);
 /// Returns true and writes to `*out_value` on success; returns false on null/invalid input.
 bool parse_double(const char* text, double* out_value);
 
+Pose2D step_icc(const WheelVelocities& wheel_velocities, const RobotParams& params, const Pose2D& pose, double dt);
+
 }  // namespace kinematics

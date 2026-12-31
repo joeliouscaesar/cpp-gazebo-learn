@@ -73,4 +73,45 @@ bool parse_double(const char* text, double* out_value) {
     return true;
 }
 
+Pose2D step_icc(const WheelVelocities& wheel_velocities, const RobotParams& params, const Pose2D& pose, double dt){
+    // calculates the icc location given the wheel velocities
+    double v_L = params.wheel_radius*wheel_velocities.left;
+    double v_R = params.wheel_radius*wheel_velocities.right;
+    if (wheel_velocities.left == wheel_velocities.right) {
+        // in this case we just go straight
+        return Pose2D {
+            pose.x + std::cos(pose.theta) * v_L, 
+            pose.y + std::sin(pose.theta) * v_L,
+            pose.theta
+        };
+    }
+    // icc on straight line between left/right wheels, where center is 0
+    // (i.e. left wheel at -L/2, right wheel at L/2)
+    double icc_rel = params.wheel_base/2.0*(v_L + v_R) / (v_L - v_R);
+    double x_icc = pose.x + icc_rel * std::sin(pose.theta);
+    double y_icc = pose.y - icc_rel * std::cos(pose.theta);
+
+    // calculate the rotational velocity relative to icc
+    double omega = 0.0;
+    if (icc_rel < 0.0) {
+        // in this case icc is left of right wheel
+        omega = wheel_velocities.right / (params.wheel_base / 2.0 - icc_rel);
+    } else {
+        // in this case icc_rel is 0.0 or positive, so we can use the left wheel
+        // note sign flip, if icc_rel is right of left wheel, positive linear vel is 
+        // negative rotation
+        omega = wheel_velocities.left / (-params.wheel_base / 2.0 - icc_rel);
+    }
+    // calculate new theta
+    double new_theta = pose.theta + dt * omega;
+    normalize_angle(new_theta);
+    // calculate new x/y based on 
+    double new_x = x_icc + (-1.0) * icc_rel * std::sin(new_theta);
+    double new_y = y_icc + icc_rel * std::cos(new_theta); 
+
+    return Pose2D {new_x, new_y, new_theta};
+}
+
+
+
 }  // namespace kinematics
