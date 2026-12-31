@@ -80,8 +80,8 @@ Pose2D step_icc(const WheelVelocities& wheel_velocities, const RobotParams& para
     if (wheel_velocities.left == wheel_velocities.right) {
         // in this case we just go straight
         return Pose2D {
-            pose.x + std::cos(pose.theta) * v_L, 
-            pose.y + std::sin(pose.theta) * v_L,
+            pose.x + std::cos(pose.theta) * v_L * dt, 
+            pose.y + std::sin(pose.theta) * v_L * dt,
             pose.theta
         };
     }
@@ -95,12 +95,12 @@ Pose2D step_icc(const WheelVelocities& wheel_velocities, const RobotParams& para
     double omega = 0.0;
     if (icc_rel < 0.0) {
         // in this case icc is left of right wheel
-        omega = wheel_velocities.right / (params.wheel_base / 2.0 - icc_rel);
+        omega = v_R / (params.wheel_base / 2.0 - icc_rel);
     } else {
         // in this case icc_rel is 0.0 or positive, so we can use the left wheel
         // note sign flip, if icc_rel is right of left wheel, positive linear vel is 
         // negative rotation
-        omega = wheel_velocities.left / (-params.wheel_base / 2.0 - icc_rel);
+        omega = v_L / (-params.wheel_base / 2.0 - icc_rel);
     }
     // calculate new theta
     double new_theta = pose.theta + dt * omega;
