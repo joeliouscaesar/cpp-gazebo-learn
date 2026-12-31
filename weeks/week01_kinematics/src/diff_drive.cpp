@@ -10,7 +10,7 @@ constexpr double kPi = 3.14159265358979323846;
 }  // namespace
 
 Twist2D compute_body_twist(const RobotParams& params, const WheelVelocities& wheels) {
-    // TODO(Week 1): Compute left/right wheel linear speeds (v_L, v_R) using params.wheel_radius,
+    // Compute left/right wheel linear speeds (v_L, v_R) using params.wheel_radius,
     // then return Twist2D{linear, angular} using params.wheel_base.
     // Guard against params.wheel_base <= 0.0 if appropriate.
     double v_L = params.wheel_radius * wheels.left;
@@ -23,8 +23,16 @@ Twist2D compute_body_twist(const RobotParams& params, const WheelVelocities& whe
 void normalize_angle(double& angle) {
     // TODO(Week 1): Wrap `angle` in-place so that it lies in (-kPi, kPi].
     // Hint: a simple while-loop adding/subtracting 2 * kPi (or std::fmod) works well.
-    (void)angle;
-    (void)kPi;
+
+    while (angle > kPi) {
+        angle -= 2*kPi;
+    }
+
+    while (angle <= -kPi) {
+        angle += 2*kPi;
+    }
+
+    return;
 }
 
 Pose2D step_euler(const Pose2D& current, const Twist2D& twist, double dt) {
