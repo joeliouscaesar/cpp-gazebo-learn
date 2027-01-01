@@ -32,7 +32,7 @@ This repo uses a **week-first** layout with **standalone CMake projects** and **
 | Week | Focus & Core Concepts | Hands-On Project | Folder |
 | :--- | :--- | :--- | :--- |
 | **Week 1** | C++ Toolchain & Memory Basics | CLI Kinematics Calculator | [weeks/week01_kinematics](weeks/week01_kinematics/) |
-| **Week 2** | Classes, RAII & Smart Pointers | Pose & Trajectory Logger | *(upcoming)* |
+| **Week 2** | Classes, RAII & Smart Pointers | Pose & Trajectory Logger | [weeks/week02_pose_logger](weeks/week02_pose_logger/) |
 | **Week 3** | STL, Lambdas & Concurrency | In-Memory Pub/Sub Bus | *(upcoming)* |
 | **Week 4** | SDFormat (SDF) & World Building | Custom Mobile Robot | *(upcoming)* |
 | **Week 5** | `gz-transport` & Protobuf in C++ | C++ Teleop Node | *(upcoming)* |
